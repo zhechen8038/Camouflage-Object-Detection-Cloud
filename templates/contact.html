@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>团队成员介绍</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+            display: flex; /* 调整布局以适应侧边栏 */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 侧边栏样式 */
+        .sidebar {
+            width: 200px; /* 侧边栏宽度 */
+            background-color: #2c3e50; /* 深色背景 */
+            color: white;
+            height: 100vh; /* 占满整个视口高度 */
+            position: fixed; /* 固定位置 */
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding-top: 20px;
+            transition: transform 0.3s ease; /* 动画效果 */
+            z-index: 1000;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .sidebar a i {
+            margin-right: 10px;
+        }
+
+        .sidebar a:hover {
+            background-color: #3498db; /* 悬停时背景颜色变化 */
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            margin-left: 200px; /* 留出侧边栏的空间 */
+            width: calc(100% - 200px); /* 调整主内容宽度 */
+        }
+
+        /* 欢迎部分样式 */
+        .welcome-section {
+            position: relative;
+            height: 60vh;
+            background: linear-gradient(135deg, #66BB6A, #2E7D32);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            padding: 0 50px;
+        }
+
+        .welcome-content {
+            flex: 1;
+            text-align: left;
+            padding: 20px;
+        }
+
+        .welcome-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: fadeInText 1s ease-out forwards;
+            color: white;
+        }
+
+        .welcome-content p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 0 30px 0;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: fadeInText 1s ease-out 0.5s forwards;
+            color: white;
+        }
+
+        .welcome-content .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #A5D6A7;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInText 1s ease-out 1s forwards;
+        }
+
+        .welcome-content .btn:hover {
+            background-color: #81C784;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes fadeInText {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .team-photo {
+            flex: 0 0 400px;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 50px;
+            opacity: 0;
+            animation: fadeInText 1s ease-out 1.2s forwards;
+        }
+
+        .transition-section {
+            background-color: #e8f5e9;
+            padding: 40px 20px;
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .transition-section h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInText 0.8s ease-out 0.2s forwards;
+        }
+
+        .transition-section p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInText 0.8s ease-out 0.4s forwards;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2c3e50;
+            font-size: 2.5rem;
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: slideDown 0.6s ease-out 0.2s forwards;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #34495e;
+            font-size: 1.8rem;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            transform: translateX(-20px);
+            opacity: 0;
+            animation: slideRight 0.5s ease-out 0.4s forwards;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '\f0c0';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #3498db;
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        @keyframes slideRight {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .teachers-container {
+            margin-bottom: 50px;
+        }
+
+        .teacher-card {
+            background-color: white;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: scale(0.98);
+            opacity: 0;
+            animation: cardAppear 0.6s ease-out 0.6s forwards;
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+
+        .teacher-card::before {
+            content: '\f19d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #3498db;
+            opacity: 0.2;
+            font-size: 3rem;
+            z-index: 0;
+        }
+
+        @keyframes cardAppear {
+            from { transform: scale(0.98); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .teacher-card:nth-child(2) {
+            animation-delay: 0.8s;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            border-color: #3498db;
+        }
+
+        .teacher-card .basic-info {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .teacher-card .basic-info:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .teacher-card .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            border: 3px solid #3498db;
+            transition: all 0.3s ease;
+            background-color: #e0e0e0;
+        }
+
+        .teacher-card .avatar i {
+            font-size: 3rem;
+            color: #3498db;
+        }
+
+        .teacher-card:hover .avatar {
+            transform: scale(1.05);
+        }
+
+        .teacher-card .info-text {
+            flex: 1;
+        }
+
+        .teacher-card .name {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .teacher-card .name::after {
+            content: '\f091';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #f39c12;
+            margin-left: 8px;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .teacher-card:hover .name {
+            color: #3498db;
+        }
+
+        .teacher-card .title {
+            color: #7f8c8d;
+            font-weight: 500;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .teacher-card .title::before {
+            content: '\f0f7';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #7f8c8d;
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .teacher-card .research {
+            color: #3498db;
+            font-style: italic;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .teacher-card .research::before {
+            content: '\f0c3';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #3498db;
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        .teacher-card:hover .research {
+            color: #2980b9;
+        }
+
+        .teacher-card .full-info {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+            background-color: #f8f9fa;
+        }
+
+        .teacher-card.active .full-info {
+            max-height: 500px;
+        }
+
+        .teacher-card .full-info-content {
+            padding: 20px;
+            padding-top: 0;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .teacher-card.active .full-info-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .contact-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .contact-list li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .contact-list li:hover {
+            transform: translateX(5px);
+        }
+
+        .contact-list i {
+            margin-right: 10px;
+            color: #3498db;
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            margin-top: 15px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #ecf0f1;
+            color: #7f8c8d;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: #3498db;
+            color: white;
+            transform: translateY(-3px) scale(1.1);
+        }
+
+        .students-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .student-card {
+            background-color: white;
+            border-radius: 8px;
+            flex: 1 1 calc(50% - 20px);
+            min-width: 300px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            transform: translateY(20px);
+            opacity: 0;
+            position: relative;
+            border: 1px solid #e0e0e0;
+        }
+
+        .student-card::before {
+            content: '\f501';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: #3498db;
+            opacity: 0.2;
+            font-size: 2.5rem;
+            z-index: 0;
+        }
+
+        .student-card:nth-child(1) {
+            animation: cardSlideUp 0.6s ease-out 0.8s forwards;
+        }
+
+        .student-card:nth-child(2) {
+            animation: cardSlideUp 0.6s ease-out 1s forwards;
+        }
+
+        .student-card:nth-child(3) {
+            animation: cardSlideUp 0.6s ease-out 1.2s forwards;
+        }
+
+        .student-card:nth-child(4) {
+            animation: cardSlideUp 0.6s ease-out 1.4s forwards;
+        }
+
+        @keyframes cardSlideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #3498db;
+        }
+
+        .student-card .basic-info {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .student-card .basic-info:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .student-card .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            border: 2px solid #3498db;
+            transition: all 0.3s ease;
+            background-color: #e0e0e0;
+        }
+
+        .student-card .avatar i {
+            font-size: 2.5rem;
+            color: #3498db;
+        }
+
+        .student-card:hover .avatar {
+            transform: scale(1.05);
+        }
+
+        .student-card .info-text {
+            flex: 1;
+        }
+
+        .student-card .name {
+            font-size: 1.2rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-card .name::after {
+            content: '\f5b0';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #f39c12;
+            margin-left: 8px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .student-card:hover .name {
+            color: #3498db;
+        }
+
+        .student-card .grade {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-card .grade::before {
+            content: '\f19d';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #7f8c8d;
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+
+        .student-card .research {
+            color: #3498db;
+            font-style: italic;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .student-card .research::before {
+            content: '\f0c3';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            color: #3498db;
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+
+        .student-card:hover .research {
+            color: #2980b9;
+        }
+
+        .student-card .full-info {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            background-color: #f8f9fa;
+        }
+
+        .student-card.active .full-info {
+            max-height: 500px;
+        }
+
+        .student-card .full-info-content {
+            padding: 15px;
+            padding-top: 0;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease 0.2s;
+        }
+
+        .student-card.active .full-info-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .loading-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #3498db;
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 60px; /* 缩小侧边栏宽度 */
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 15px;
+            }
+
+            .sidebar a span {
+                display: none; /* 隐藏文字，只显示图标 */
+            }
+
+            .main-content {
+                margin-left: 60px;
+                width: calc(100% - 60px);
+            }
+
+            .welcome-section {
+                flex-direction: column;
+                justify-content: center;
+                padding: 20px;
+                height: 80vh;
+            }
+
+            .welcome-content {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+
+            .welcome-content h1 {
+                font-size: 2rem;
+            }
+
+            .welcome-content p {
+                font-size: 1rem;
+            }
+
+            .team-photo {
+                flex: 0 0 300px;
+                height: 300px;
+                margin-right: 0;
+            }
+
+            .student-card {
+                flex: 1 1 100%;
+            }
+
+            .teacher-card .basic-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .teacher-card .avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .transition-section h2 {
+                font-size: 1.5rem;
+            }
+
+            .transition-section p {
+                font-size: 1rem;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <nav class="sidebar">
+        <a href="#team"><i class="fas fa-users"></i><span>团队介绍</span></a>
+        <a href="#recommend"><i class="fas fa-star"></i><span>深度推荐</span></a>
+        <a href="#recruit"><i class="fas fa-briefcase"></i><span>诚聘英才</span></a>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+        <div class="loading-bar"></div>
+
+        <!-- 欢迎部分 -->
+        <section class="welcome-section">
+            <div class="welcome-content">
+                <h1>欢迎走进高级伪装图像检测团队</h1>
+                <p>这里充满了活力！</p>
+                <a href="#team" class="btn">了解我们的团队</a>
+            </div>
+            <img src="{{ url_for('static', filename='assets/images/medicene.png') }}" alt="高级伪装图像检测团队合照" class="team-photo">
+        </section>
+
+        <!-- 过渡部分 -->
+        <section class="transition-section">
+            <h2>我们是谁</h2>
+            <p>我们是一支致力于高级伪装图像检测技术研究的团队，汇聚了顶尖的导师和充满活力的学生，共同推动人工智能领域的创新与发展。</p>
+        </section>
+
+        <!-- 团队介绍部分 -->
+        <div class="team-container" id="team">
+            <h1 class="page-title">团队成员</h1>
+
+            <!-- 老师区块 -->
+            <section class="team-section animate-on-scroll">
+                <h2 class="section-title">导师团队</h2>
+                <div class="teachers-container">
+                    <!-- 老师卡片1 -->
+                    <div class="teacher-card">
+                        <div class="basic-info">
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                            <div class="info-text">
+                                <h3 class="name">吴杰胜</h3>
+                                <p class="title">安徽师范大学讲师</p>
+                                <p class="research">研究方向：计算机视觉，多模态智能</p>
+                            </div>
+                        </div>
+                        <div class="full-info">
+                            <div class="full-info-content">
+                                <p><strong>个人简介：</strong>吴教授是计算机视觉领域的专家，在人工智能领域有超过15年的研究经验，发表论文100余篇。</p>
+                                <p><strong>联系方式：</strong></p>
+                                <ul class="contact-list">
+                                    <li><i class="fas fa-envelope"></i> zhang@university.edu</li>
+                                    <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                                    <li><i class="fas fa-map-marker-alt"></i> 计算机学院大楼301室</li>
+                                </ul>
+                                <div class="social-links">
+                                    <a href="#" title="Google Scholar"><i class="fab fa-google-scholar"></i></a>
+                                    <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                                    <a href="#" title="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 老师卡片2 -->
+                    <div class="teacher-card">
+                        <div class="basic-info">
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                            <div class="info-text">
+                                <h3 class="name">接标</h3>
+                                <p class="title">安徽师范大学教授，博士生导师，计算机与信息学院副院长</p>
+                                <p class="research">研究方向：脑网络，医学影像处理</p>
+                            </div>
+                        </div>
+                        <div class="full-info">
+                            <div class="full-info-content">
+                                <p><strong>个人简介：</strong>接教授专注于数据科学领域，主持多项国家级科研项目，获得多项专利。</p>
+                                <p><strong>联系方式：</strong></p>
+                                <ul class="contact-list">
+                                    <li><i class="fas fa-envelope"></i> li@university.edu</li>
+                                    <li><i class="fas fa-phone"></i> (123) 456-7891</li>
+                                    <li><i class="fas fa-map-marker-alt"></i> 计算机学院大楼302室</li>
+                                </ul>
+                                <div class="social-links">
+                                    <a href="#" title="Google Scholar"><i class="fab fa-google-scholar"></i></a>
+                                    <a href="#" title="ResearchGate"><i class="fab fa-researchgate"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 学生区块 -->
+            <section class="team-section animate-on-scroll">
+                <h2 class="section-title">学生团队</h2>
+                <div class="students-container">
+                    <!-- 学生卡片1 -->
+                    <div class="student-card">
+                        <div class="basic-info">
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                            <div class="info-text">
+                                <h3 class="name">陈哲</h3>
+                                <p class="grade">2023级软件工程</p>
+                                <p class="research">研究方向：自然语言处理</p>
+                            </div>
+                        </div>
+                        <div class="full-info">
+                            <div class="full-info-content">
+                                <p><strong>个人简介：</strong>陈同学专注于自然语言处理中的文本生成技术。</p>
+                                <p><strong>项目经验：</strong>参与项目"基于深度学习的文本生成研究"。</p>
+                                <ul class="contact-list">
+                                    <li><i class="fas fa-envelope"></i> wang@student.edu</li>
+                                    <li><i class="fas fa-github"></i> github.com/wangstudent</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 学生卡片2 -->
+                    <div class="student-card">
+                        <div class="basic-info">
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                            <div class="info-text">
+                                <h3 class="name">赵晨</h3>
+                                <p class="grade">2023级网络空间安全</p>
+                                <p class="research">研究方向：计算机视觉</p>
+                            </div>
+                        </div>
+                        <div class="full-info">
+                            <div class="full-info-content">
+                                <p><strong>个人简介：</strong>赵同学研究计算机视觉中的目标检测算法。</p>
+                                <p><strong>项目经验：</strong>开发了基于YOLO的实时目标检测系统。</p>
+                                <ul class="contact-list">
+                                    <li><i class="fas fa-envelope"></i> zhao@student.edu</li>
+                                    <li><i class="fas fa-globe"></i> zhaostudent.com</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 学生卡片3 -->
+                    <div class="student-card">
+                        <div class="basic-info">
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                            <div class="info-text">
+                                <h3 class="name">许馨怡</h3>
+                                <p class="grade">2023级物联网</p>
+                                <p class="research">研究方向：强化学习</p>
+                            </div>
+                        </div>
+                        <div class="full-info">
+                            <div class="full-info-content">
+                                <p><strong>个人简介：</strong>许同学研究强化学习在游戏AI中的应用，开发了多个游戏AI代理。</p>
+                                <p><strong>项目经验：</strong>参与"星际争霸II AI挑战赛"并获得优异成绩。</p>
+                                <ul class="contact-list">
+                                    <li><i class="fas fa-envelope"></i> liu@student.edu</li>
+                                    <li><i class="fas fa-github"></i> github.com/liustudent</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 学生卡片4 -->
+                    <div class="student-card">
+                        <div class="basic-info">
+                            <div class="avatar"><i class="fas fa-user"></i></div>
+                            <div class="info-text">
+                                <h3 class="name">程伊</h3>
+                                <p class="grade">2024级物联网</p>
+                                <p class="research">研究方向：知识图谱</p>
+                            </div>
+                        </div>
+                        <div class="full-info">
+                            <div class="full-info-content">
+                                <p><strong>个人简介：</strong>程同学专注于知识图谱构建与应用，开发了多个行业知识图谱系统。</p>
+                                <p><strong>项目经验：</strong>主持医疗知识图谱构建项目，获得创新大赛一等奖。</p>
+                                <ul class="contact-list">
+                                    <li><i class="fas fa-envelope"></i> chen@student.edu</li>
+                                    <li><i class="fas fa-globe"></i> chenstudent.com</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 模拟加载进度条
+            let progress = 0;
+            const loadingBar = document.querySelector('.loading-bar');
+            const interval = setInterval(() => {
+                progress += Math.random() * 10;
+                loadingBar.style.width = `${progress}%`;
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingBar.style.opacity = '0';
+                        setTimeout(() => loadingBar.style.display = 'none', 300);
+                    }, 300);
+                }
+            }, 50);
+
+            // 获取所有卡片元素
+            const teacherCards = document.querySelectorAll('.teacher-card');
+            const studentCards = document.querySelectorAll('.student-card');
+
+            // 为老师卡片添加点击事件
+            teacherCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    teacherCards.forEach(c => {
+                        if (c !== card && c.classList.contains('active')) {
+                            c.classList.remove('active');
+                            c.querySelector('.full-info-content').style.opacity = '0';
+                            c.querySelector('.full-info-content').style.transform = 'translateY(10px)';
+                        }
+                    });
+                    this.classList.toggle('active');
+                    if (this.classList.contains('active')) {
+                        setTimeout(() => {
+                            this.querySelector('.full-info-content').style.opacity = '1';
+                            this.querySelector('.full-info-content').style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        this.querySelector('.full-info-content').style.opacity = '0';
+                        this.querySelector('.full-info-content').style.transform = 'translateY(10px)';
+                    }
+                });
+            });
+
+            // 为学生卡片添加点击事件
+            studentCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    this.classList.toggle('active');
+                    if (this.classList.contains('active')) {
+                        setTimeout(() => {
+                            this.querySelector('.full-info-content').style.opacity = '1';
+                            this.querySelector('.full-info-content').style.transform = 'translateY(0)';
+                        }, 10);
+                    } else {
+                        this.querySelector('.full-info-content').style.opacity = '0';
+                        this.querySelector('.full-info-content').style.transform = 'translateY(10px)';
+                    }
+                });
+            });
+
+            // 点击卡片外部关闭卡片
+            document.addEventListener('click', function() {
+                teacherCards.forEach(card => {
+                    if (card.classList.contains('active')) {
+                        card.classList.remove('active');
+                        card.querySelector('.full-info-content').style.opacity = '0';
+                        card.querySelector('.full-info-content').style.transform = 'translateY(10px)';
+                    }
+                });
+
+                studentCards.forEach(card => {
+                    if (card.classList.contains('active')) {
+                        card.classList.remove('active');
+                        card.querySelector('.full-info-content').style.opacity = '0';
+                        card.querySelector('.full-info-content').style.transform = 'translateY(10px)';
+                    }
+                });
+            });
+
+            // 滚动动画
+            const animateElements = document.querySelectorAll('.animate-on-scroll');
+
+            function checkScroll() {
+                animateElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+
+                    if (elementTop < windowHeight - 100) {
+                        element.classList.add('animated');
+                    }
+                });
+            }
+
+            checkScroll();
+            window.addEventListener('scroll', checkScroll);
+        });
+    </script>
+</body>
+</html>

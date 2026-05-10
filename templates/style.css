@@ -1,0 +1,61 @@
+/* 登录注册按钮组样式 */
+.auth-buttons-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 15px;
+}
+
+.auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    white-space: nowrap;
+}
+
+/* 登录按钮样式 */
+.login-btn {
+    color: #2c3e50;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+}
+
+.login-btn:hover {
+    background-color: #e9ecef;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* 注册按钮样式 */
+.register-btn {
+    color: white;
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    border: none;
+}
+
+.register-btn:hover {
+    background: linear-gradient(135deg, #2980b9, #3498db);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* 图标样式 */
+.auth-btn i {
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+/* 响应式调整 */
+@media (max-width: 992px) {
+    .auth-buttons-group {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}

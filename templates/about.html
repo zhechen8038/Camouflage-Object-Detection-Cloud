@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自然界伪装识别</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+         /* 头部样式 - 纯色背景 */
+        header {
+            display: flex;
+            align-items: center;
+            background-color: #2e7d32; /* 纯绿色背景 */
+            padding: 20px 5%;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Logo容器 */
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        /* Logo图片样式 - 圆形 */
+        .logo-img {
+            height: 60px;
+            width: 60px; /* 确保圆形显示 */
+            border-radius: 50%; /* 圆形效果 */
+            margin-right: 20px;
+            object-fit: contain; /* 保持图标比例 */
+            background-color: white; /* 白色背景 */
+            padding: 5px; /* 内边距 */
+        }
+
+        /* 文字区域 */
+        .header-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 主标题 */
+        .header-text h1 {
+            font-size: 2rem;
+            margin: 0;
+            font-weight: 500;
+            letter-spacing: 1px; /* 字间距 */
+        }
+
+        /* 副标题 */
+        .header-text p {
+            font-size: 1rem;
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+            letter-spacing: 0.5px;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo-img {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 4rem 5%;
+            background-color: #1a3c34;
+            color: white;
+        }
+        .hero-content {
+            flex: 1;
+            padding: 0 2rem;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+           .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+        .hero-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .community {
+            padding: 4rem 5%;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2e7d32;
+        }
+        .community-group {
+            display: flex;
+            margin-bottom: 3rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .group-content {
+            flex: 1;
+            padding: 2rem;
+        }
+        .group-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .group-image img {
+            max-width: 90%;
+            max-height: 300px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+       /* 按钮容器样式 */
+        .btn-container {
+            display: flex;
+            gap: 20px; /* 按钮间距 */
+            margin-top: 1.5rem;
+        }
+
+        /* 按钮基础样式 */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            min-width: 120px; /* 确保按钮宽度一致 */
+        }
+
+        /* 深绿色按钮样式 */
+        .btn-primary {
+            background-color: #2e7d32; /* 深绿色 */
+            color: white;
+            border: 1px solid #2e7d32;
+        }
+
+        /* 蓝色按钮样式 - 对应"查看更多样例" */
+        .btn-blue {
+            background-color: #1a73e8; /* Google蓝色 */
+            color: white;
+        }
+
+        .btn-blue:hover {
+            opacity: 0.9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* 悬停效果 */
+        .btn-primary:hover {
+            background-color: #1a3c34; /* 更深的绿色 */
+            border-color: #1a3c34;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* 活动状态 */
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+        .sample {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .sample div {
+            text-align: center;
+            margin: 10px;
+            flex: 1;
+            min-width: 150px;
+        }
+        .sample img {
+            width: 150px;
+            height: 150px;
+            border-radius: 5px;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 10px;
+        }
+        .divider {
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .divider img {
+            height: 60px;
+            margin: 1rem 0;
+        }
+        .divider h3 {
+            color: #2e7d32;
+            margin-bottom: 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #fff;
+            margin-top: 40px;
+            font-size: 0.9em;
+            box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 768px) {
+            .hero, .community-group {
+                flex-direction: column;
+            }
+            .hero-content, .group-content {
+                order: 1;
+            }
+            .hero-image, .group-image {
+                order: 2;
+            }
+            .hero-image img, .group-image img {
+                width: 100%;
+                max-height: none;
+            }
+            .sample {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="animate__animated animate__fadeIn">
+         <div class="logo-container">
+            <!-- Logo放在左侧 -->
+            <img src="{{ url_for('static', filename='assets/images/logo1.png') }}" alt="伪装图标" class="logo-img">
+            <!-- 文字区域 -->
+            <div class="header-text">
+                <h1>高级伪装图像检测</h1>
+                <p>识别系统</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero animate__animated animate__fadeIn">
+        <div class="hero-content">
+            <h1>探索自然界的伪装奇迹</h1>
+            <p>变色龙巧妙地伪装在绿色的植物中，身体呈现出与周围植物相似的绿色和黄色斑纹，使其难以被察觉。这种伪装能力使变色龙能够有效地融入环境，避免捕食者的注意。</p>
+            <div class="btn-container">
+        <a href="#" class="btn btn-primary">了解更多</a>
+        <a href="{{ url_for('login') }}" class="btn btn-blue">开始使用</a>
+    </div>
+        </div>
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='assets/images/chameleon2.jpg') }}" alt="变色龙伪装">
+        </div>
+    </section>
+
+    <section class="community animate__animated animate__fadeIn">
+
+        <div class="community-group">
+            <div class="group-content">
+                <h2>项目背景</h2>
+                <p>自然界中，许多生物通过伪装来适应环境、躲避捕食者或捕猎猎物。本项目研究这些伪装能力，开发高效识别系统。</p>
+                <a href="#" class="btn btn-primary">了解详情</a>
+            </div>
+            <div class="group-image">
+                <img src="{{ url_for('static', filename='assets/images/chameleon1.jpg') }}" alt="自然环境">
+            </div>
+        </div>
+
+        <div class="community-group">
+            <div class="group-image">
+                <div class="sample">
+                    <div>
+                        <img src="{{ url_for('static', filename='assets/images/chameleon2.jpg') }}" alt="变色龙">
+                        <p>变色龙 - 色彩变换大师</p>
+                    </div>
+                    <div>
+                        <img src="{{ url_for('static', filename='assets/images/animal4.jpg') }}" alt="鹦鹉">
+                        <p>鹦鹉 - 环境融合专家</p>
+                    </div>
+                    <div>
+                        <img src="{{ url_for('static', filename='assets/images/chameleon1.jpg') }}" alt="竹节虫">
+                        <p>竹节虫 - 自然伪装典范</p>
+                    </div>
+                </div>
+            </div>
+            <div class="group-content">
+                <h2>伪装样例</h2>
+                <p>探索自然界中典型的伪装生物，了解它们如何通过色彩和形态融入环境。</p>
+                <a href="#" class="btn btn-primary">查看更多样例</a>
+            </div>
+        </div>
+
+        <div class="community-group">
+            <div class="group-content">
+                <h2>算法创新</h2>
+                <p>基于深度学习的伪装识别算法，通过多层次特征提取和环境对比分析，精准识别复杂背景中的伪装生物。</p>
+                <a href="#" class="btn btn-primary">了解技术细节</a>
+            </div>
+            <div class="group-image">
+                <img src="{{ url_for('static', filename='assets/images/medicene.png') }}" alt="算法">
+            </div>
+        </div>
+
+        <div class="community-group">
+            <div class="group-image">
+                <img src="{{ url_for('static', filename='assets/images/hospital.jpg') }}" alt="应用">
+            </div>
+            <div class="group-content">
+                <h2>应用前景</h2>
+                <p>该技术可用于生态保护（监测濒危伪装物种）、军事领域（提升隐蔽目标侦测）以及教育与娱乐（开发科普工具）。</p>
+                <a href="#" class="btn btn-primary">探索应用场景</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="animate__animated animate__fadeIn">
+        <p>© 2025 自然界伪装识别项目</p>
+    </footer>
+</body>
+</html>

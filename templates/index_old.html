@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>军事伪装检测系统</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入 Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- 军事风格字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Black+Ops+One&display=swap" rel="stylesheet">
+    <!-- 自定义 CSS -->
+    <style>
+        :root {
+            --military-dark: #e0e8e0;
+            --military-green: #d0d8d0;
+            --military-light: #c0c8c0;
+            --military-accent: #6b7e4b;
+            --military-text: #333333;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: var(--military-dark);
+            color: var(--military-text);
+            background-image: url('https://images.unsplash.com/photo-1508615263227-c5d58c1e5821?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        .container {
+            background-color: rgba(224, 232, 224, 0.9);
+            border: 1px solid var(--military-accent);
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar {
+            background-color: var(--military-green) !important;
+            border-bottom: 2px solid var(--military-accent);
+        }
+
+        .navbar-brand {
+            font-family: 'Black Ops One', cursive;
+            font-size: 1.8rem;
+            color: var(--military-accent) !important;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .nav-link {
+            color: var(--military-text) !important;
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            color: var(--military-accent) !important;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--military-accent);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .lead {
+            color: #555555;
+        }
+
+        .card {
+            background-color: var(--military-green);
+            border: 1px solid var(--military-accent);
+            color: var(--military-text);
+        }
+
+        .card-header {
+            background-color: var(--military-dark) !important;
+            border-bottom: 1px solid var(--military-accent) !important;
+        }
+
+        .list-group-item {
+            background-color: var(--military-light);
+            color: var(--military-text);
+            border: 1px solid var(--military-dark);
+        }
+
+        .badge {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--military-accent);
+            border-color: var(--military-light);
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background-color: #5a6d3b;
+            border-color: var(--military-accent);
+        }
+
+        .btn-outline-primary {
+            color: var(--military-accent);
+            border-color: var(--military-accent);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--military-accent);
+            color: #fff;
+        }
+
+        .alert-warning {
+            background-color: #d8c8b0;
+            border-color: #8b7e5b;
+            color: #333;
+        }
+
+        /* 军事风格装饰元素 */
+        .military-border {
+            border: 2px solid var(--military-accent);
+            border-radius: 5px;
+            position: relative;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .military-border:before {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid var(--military-light);
+            border-radius: 8px;
+            pointer-events: none;
+        }
+
+        /* 雷达扫描动画 */
+        .radar-scan {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .radar-scan:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(107, 126, 75, 0) 0%,
+                rgba(107, 126, 75, 0) 40%,
+                rgba(107, 126, 75, 0.2) 50%,
+                rgba(107, 126, 75, 0) 60%,
+                rgba(107, 126, 75, 0) 100%
+            );
+            background-size: 300% 300%;
+            animation: radarScan 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes radarScan {
+            0% {
+                background-position: 100% 100%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+        /* 军事风格表单 */
+        .form-control {
+            background-color: #d8e0d8;
+            border: 1px solid var(--military-light);
+            color: var(--military-text);
+        }
+
+        .form-control:focus {
+            background-color: #e0e8e0;
+            border-color: var(--military-accent);
+            color: #333;
+            box-shadow: 0 0 0 0.25rem rgba(107, 126, 75, 0.25);
+        }
+
+        /* 图片容器样式 */
+        .img-container {
+            border: 2px solid var(--military-accent);
+            border-radius: 5px;
+            padding: 5px;
+            background-color: var(--military-dark);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .img-container img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .img-container:before {
+            content: "TARGET ACQUIRED";
+            position: absolute;
+            top: -12px;
+            left: 10px;
+            background-color: var(--military-dark);
+            color: var(--military-accent);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            padding: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-camouflage me-2"></i>军事伪装检测系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ url_for('index_old') }}">
+                            <i class="fas fa-crosshairs me-1"></i>目标检测
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('about_old') }}">
+                            <i class="fas fa-info-circle me-1"></i>系统说明
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('contact_old') }}">
+                            <i class="fas fa-headset me-1"></i>指挥中心
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    {% if session.get('logged_in') %}
+                        <li class="nav-item">
+                            <span class="navbar-text text-muted me-3">
+                                <i class="fas fa-user-secret me-1"></i>操作员: {{ session.get('username') }}
+                            </span>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline-danger">
+                                <i class="fas fa-sign-out-alt"></i> 登出系统
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="nav-item">
+                            <a href="{{ url_for('login') }}" class="btn btn-sm btn-outline-primary me-2">
+                                <i class="fas fa-fingerprint"></i> 身份验证
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{{ url_for('register') }}" class="btn btn-sm btn-outline-secondary">
+                                <i class="fas fa-user-plus"></i> 注册账号
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container military-border radar-scan">
+        <!-- 显示 flash 消息 -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div id="flash-message" class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <h1 class="display-4 mb-4"><i class="fas fa-helmet-battle me-2"></i><i class="fas fa-camouflage me-2"></i>军事伪装检测系统</h1>
+        <p class="lead mb-4">上传目标图像进行伪装检测与威胁评估</p>
+
+        <!-- 如果用户未登录，显示提示信息 -->
+        {% if not session.get('logged_in') %}
+            <div class="alert alert-warning military-border">
+                <i class="fas fa-exclamation-triangle me-2"></i>警告: 需要身份验证才能访问目标检测系统
+            </div>
+        {% else %}
+            <!-- 图片上传表单 -->
+            <form method="post" enctype="multipart/form-data" class="mb-4 military-border" id="upload-form">
+                <div class="mb-3">
+                    <label for="file" class="form-label">
+                        <i class="fas fa-camera-retro me-2"></i>上传目标图像
+                    </label>
+                    <input type="file" name="file" id="file" accept="image/*" class="form-control" required>
+                    <small class="text-muted">支持格式：JPEG, PNG；最大文件大小：5MB</small>
+                </div>
+                <!-- 添加问题输入区域 -->
+                <div class="mb-3 military-border p-3" style="background-color: rgba(208, 216, 208, 0.5);">
+                    <label for="question" class="form-label">
+                        <i class="fas fa-question-circle me-2"></i>AI-大模型辅助：输入您对图片提出的问题，我们将帮助您进行分析
+                    </label>
+                    <textarea name="question" id="question" class="form-control" rows="3"
+                              placeholder="输入你对图像的具体分析要求...">{{ user_question or '' }}</textarea>
+                    <small class="text-muted">默认提供军事伪装分析模板问题</small>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <i class="fas fa-rocket me-2"></i> 开始全面分析
+                </button>
+            </form>
+
+            <!-- 加载动画 -->
+            <div id="loading" class="text-center mt-4 military-border" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">加载中...</span>
+                </div>
+                <p class="mt-2"><i class="fas fa-satellite me-2"></i>正在分析目标图像...</p>
+            </div>
+
+            <!-- 结果显示 -->
+            {% if original_image %}
+            <div class="mt-4">
+                <div class="row">
+                    <!-- 原图 -->
+                    <div class="col-md-6 mb-4">
+                        <h3 class="text-center"><i class="fas fa-binoculars me-2"></i>目标图像</h3>
+                        <div class="img-container">
+                            <img src="{{ url_for('results', filename=original_image) }}"
+                                 alt="目标图像"
+                                 class="img-fluid rounded">
+                        </div>
+                    </div>
+
+                    <!-- 预测结果 -->
+                    <div class="col-md-6 mb-4">
+                        <h3 class="text-center"><i class="fas fa-map-marked-alt me-2"></i>目标分割</h3>
+                        <div class="img-container">
+                            <img src="{{ url_for('results', filename=predicted_image) }}"
+                                 alt="目标分割"
+                                 class="img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 热力图 -->
+                <div class="row">
+                    <div class="col-12 mb-4">
+                        <h3 class="text-center"><i class="fas fa-fire me-2"></i>伪装热力图</h3>
+                        <div class="img-container">
+                            <img src="{{ url_for('results', filename=heatmap_image) }}"
+                                 alt="伪装热力图"
+                                 class="img-fluid rounded">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 伪装分析结果 -->
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card shadow military-border">
+                            <div class="card-header">
+                                <h4 class="mb-0"><i class="fas fa-clipboard-check me-2"></i>威胁评估报告</h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span><i class="fas fa-project-diagram me-2"></i>结构相似性 (S-measure)</span>
+                                                <span class="badge bg-primary rounded-pill">{{ "%.4f"|format(analysis.sm) }}</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span><i class="fas fa-bullseye me-2"></i>目标识别率 (F-measure)</span>
+                                                <span class="badge bg-primary rounded-pill">{{ "%.4f"|format(analysis.fm) }}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul class="list-group list-group-flush">
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span><i class="fas fa-expand-alt me-2"></i>增强对齐 (E-measure)</span>
+                                                <span class="badge bg-primary rounded-pill">{{ "%.4f"|format(analysis.em) }}</span>
+                                            </li>
+                                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                <span><i class="fas fa-ruler-combined me-2"></i>平均误差 (MAE)</span>
+                                                <span class="badge bg-primary rounded-pill">{{ "%.4f"|format(analysis.mae) }}</span>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="mt-3 text-center">
+                                    <div class="alert {% if analysis.status_text == '高度伪装' %}alert-danger{% elif analysis.status_text == '中度伪装' %}alert-warning{% else %}alert-success{% endif %} military-border">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-{% if analysis.status_text == '高度伪装' %}exclamation-triangle{% elif analysis.status_text == '中度伪装' %}eye{% else %}check-circle{% endif %} me-2"></i>
+                                            威胁等级: <strong>{{ analysis.status_text }}</strong>
+                                        </h5>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 在"威胁评估报告"卡片下方添加AI战术分析终端 -->
+                <div class="row justify-content-center mt-4">
+                    <div class="col-md-10">
+                        <div class="card shadow military-border" style="border-color: var(--military-accent);">
+                            <div class="card-header bg-light">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h4 class="mb-0">
+                                        <i class="fas fa-robot tactical-pulse me-2"></i>AI战术分析终端 <span class="badge bg-primary ms-2">GLM-4V-Flash</span>
+                                    </h4>
+                                    <span class="badge bg-danger">
+                                        <i class="fas fa-bolt me-1"></i>实时分析模式
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- 分析状态指示器 -->
+                                <div class="d-flex align-items-center mb-3 p-3 military-border" style="background-color: rgba(208, 216, 208, 0.5);">
+                                    <div class="me-3 tactical-pulse">
+                                        <div class="radar-sscan" style="width: 50px; height: 50px; border-radius: 50%; background-color: rgba(107, 126, 75, 0.1); display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-brain" style="color: var(--military-accent); font-size: 1.5rem;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h5 class="mb-1">量子战术分析引擎</h5>
+                                                <small class="text-muted">战场态势感知系统 v2.3.5</small>
+                                            </div>
+                                            <div class="text-end">
+                                                <span class="badge bg-secondary me-2">
+                                                    <i class="fas fa-shield-alt me-1"></i>加密信道
+                                                </span>
+                                                <span class="badge bg-info">
+                                                    <i class="fas fa-battery-three-quarters me-1"></i>运算功率 87%
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="progress mt-2" style="height: 6px; background-color: var(--military-dark);">
+                                            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                                                 role="progressbar"
+                                                 style="width: 100%"
+                                                 aria-valuenow="100"
+                                                 aria-valuemin="0"
+                                                 aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- AI分析内容 -->
+                                <div class="military-border p-3 mt-3" style="background-color: rgba(224, 232, 224, 0.7); min-height: 200px;">
+                                    {% if ai_analysis %}
+                                        <div class="ai-terminal">
+                                            <div class="terminal-header d-flex justify-content-between align-items-center mb-2">
+                                                <span class="text-success">
+                                                    <i class="fas fa-circle"></i>
+                                                    <i class="fas fa-circle"></i>
+                                                    <i class="fas fa-circle"></i>
+                                                    <span class="ms-2">TACTICAL_ANALYSIS_TERMINAL</span>
+                                                </span>
+                                                <small class="text-muted">// 用户指令分析模式 //</small>
+                                            </div>
+
+                                            <div class="terminal-content" style="font-family: 'Courier New', monospace; line-height: 1.7;">
+                                                > 初始化分析引擎... <span class="text-success">完成</span><br>
+                                                > 加载热力图数据... <span class="text-success">完成</span><br>
+                                                > 执行多光谱分析... <span class="text-success">完成</span><br><br>
+
+                                                <div class="ai-response p-2" style="background-color: rgba(240, 248, 240, 0.8); border-left: 3px solid var(--military-accent);">
+                                                    {{ ai_analysis | replace('\n', '<br>') | safe }}
+                                                </div>
+
+                                                <br><br>> <span class="text-warning">分析完成 - 准备战术建议包</span>
+                                            </div>
+                                            <div class="terminal-footer mt-3 text-end">
+                                                <small class="text-muted">
+                                                    <i class="fas fa-clock me-1"></i>{{ now.strftime('%Y-%m-%d %H:%M:%S') }} |
+                                                    <i class="fas fa-microchip me-1"></i>量子计算单元 #4 |
+                                                    <i class="fas fa-user-secret me-1"></i>操作员: {{ session.get('username') }}
+                                                </small>
+                                            </div>
+                                        </div>
+                                    {% else %}
+                                        <div class="text-center py-4">
+                                            <div class="spinner-border text-success mb-3" role="status">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                            <h5 class="text-muted">
+                                                <i class="fas fa-satellite-dish me-2"></i>正在连接战术分析网络...
+                                            </h5>
+                                            <p class="small text-muted mt-2">正在初始化GLM-4V量子分析模块 | 加密信道建立中...</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- 战术评估矩阵 -->
+                                <div class="mt-4 military-border p-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-chess-board me-2"></i>战术评估矩阵
+                                        </h5>
+                                        <span class="badge bg-dark">
+                                            <i class="fas fa-map-marked-alt me-1"></i>热力图数据驱动
+                                        </span>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="fas fa-eye me-2"></i>视觉隐蔽性</span>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress" style="width: 150px; height: 12px; background-color: var(--military-dark); margin-right: 10px;">
+                                                        <div class="progress-bar bg-success" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                                                    </div>
+                                                    <span class="badge bg-dark">85%</span>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="fas fa-thermometer-half me-2"></i>热信号抑制</span>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress" style="width: 150px; height: 12px; background-color: var(--military-dark); margin-right: 10px;">
+                                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                                                    </div>
+                                                    <span class="badge bg-dark">65%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="fas fa-project-diagram me-2"></i>轮廓破坏度</span>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress" style="width: 150px; height: 12px; background-color: var(--military-dark); margin-right: 10px;">
+                                                        <div class="progress-bar bg-info" role="progressbar" style="width: 72%;" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"></div>
+                                                    </div>
+                                                    <span class="badge bg-dark">72%</span>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <span><i class="fas fa-broadcast-tower me-2"></i>雷达反射率</span>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="progress" style="width: 150px; height: 12px; background-color: var(--military-dark); margin-right: 10px;">
+                                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 45%;" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                                                    </div>
+                                                    <span class="badge bg-dark">45%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 战术建议标签云 -->
+                                <div class="mt-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-lightbulb me-2"></i>战术建议包
+                                        </h5>
+                                        <span class="badge bg-dark">
+                                            <i class="fas fa-calendar-alt me-1"></i>有效期: 24小时
+                                        </span>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 mb-2">
+                                            <div class="military-border p-2 h-100">
+                                                <div class="d-flex">
+                                                    <span class="badge bg-danger me-2">紧急</span>
+                                                    <span><i class="fas fa-camouflage me-1"></i>西北象限需动态伪装网覆盖</span>
+                                                </div>
+                                                <div class="mt-2 small text-muted">
+                                                    <i class="fas fa-clock me-1"></i>建议在2小时内完成部署
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <div class="military-border p-2 h-100">
+                                                <div class="d-flex">
+                                                    <span class="badge bg-warning me-2">重要</span>
+                                                    <span><i class="fas fa-temperature-low me-1"></i>热信号抑制需增强35%</span>
+                                                </div>
+                                                <div class="mt-2 small text-muted">
+                                                    <i class="fas fa-clock me-1"></i>下次卫星过境前完成
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <div class="military-border p-2 h-100">
+                                                <div class="d-flex">
+                                                    <span class="badge bg-primary me-2">常规</span>
+                                                    <span><i class="fas fa-satellite me-1"></i>调整伪装网卫星反射角</span>
+                                                </div>
+                                                <div class="mt-2 small text-muted">
+                                                    <i class="fas fa-clock me-1"></i>建议每日维护
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-2">
+                                            <div class="military-border p-2 h-100">
+                                                <div class="d-flex">
+                                                    <span class="badge bg-secondary me-2">监测</span>
+                                                    <span><i class="fas fa-wind me-1"></i>监控植被摆动模式</span>
+                                                </div>
+                                                <div class="mt-2 small text-muted">
+                                                    <i class="fas fa-clock me-1"></i>持续观察
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <style>
+                    /* AI回答区域样式 */
+                    .ai-response {
+                        margin: 10px 0;
+                        padding-left: 10px;
+                        border-radius: 0 5px 5px 0;
+                    }
+
+                    .ai-response br {
+                        display: block;
+                        content: "";
+                        margin-bottom: 0.8rem;
+                    }
+
+                    /* AI终端样式 */
+                    .ai-terminal {
+                        background-color: rgba(240, 248, 240, 0.9);
+                        border: 1px solid var(--military-accent);
+                        border-radius: 5px;
+                        padding: 15px;
+                        position: relative;
+                        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+                    }
+
+                    .ai-terminal:before {
+                        content: "";
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        right: 0;
+                        height: 2px;
+                        background: linear-gradient(90deg,
+                            rgba(107, 126, 75, 0) 0%,
+                            rgba(107, 126, 75, 0.5) 50%,
+                            rgba(107, 126, 75, 0) 100%);
+                    }
+
+                    .terminal-header {
+                        border-bottom: 1px dashed var(--military-accent);
+                        padding-bottom: 5px;
+                        font-family: 'Orbitron', sans-serif;
+                        font-size: 0.9rem;
+                    }
+
+                    .terminal-content {
+                        color: #333;
+                        font-size: 0.95rem;
+                        background-color: rgba(240, 248, 240, 0.5);
+                        padding: 10px;
+                        border-radius: 3px;
+                        margin-top: 10px;
+                    }
+
+                    .terminal-content br {
+                        margin-bottom: 0.5rem;
+                        display: block;
+                        content: "";
+                    }
+
+                    /* 战术脉冲动画 */
+                    @keyframes tactical-pulse {
+                        0% { opacity: 0.7; text-shadow: 0 0 5px rgba(107, 126, 75, 0); }
+                        50% { opacity: 1; text-shadow: 0 0 15px rgba(107, 126, 75, 0.4); }
+                        100% { opacity: 0.7; text-shadow: 0 0 5px rgba(107, 126, 75, 0); }
+                    }
+
+                    .tactical-pulse {
+                        animation: tactical-pulse 2s infinite;
+                    }
+
+                    /* 进度条样式 */
+                    .progress {
+                        border: 1px solid var(--military-dark);
+                        box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+                    }
+
+                    .progress-bar {
+                        font-size: 0.65rem;
+                        font-weight: bold;
+                        box-shadow: 0 0 5px currentColor;
+                    }
+
+                    /* 响应式调整 */
+                    @media (max-width: 768px) {
+                        .terminal-header {
+                            flex-direction: column;
+                            align-items: flex-start;
+                        }
+                        .terminal-header small {
+                            margin-top: 5px;
+                        }
+                        .terminal-content {
+                            font-size: 0.85rem;
+                        }
+                    }
+                </style>
+            </div>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <!-- 军事风格页脚 -->
+    <footer class="text-center py-3" style="background-color: var(--military-green); color: var(--military-text);">
+        <div class="container">
+            <p class="mb-0">
+                <i class="fas fa-shield-alt me-2"></i>军事伪装检测系统 | 机密等级: 内部使用
+                <span class="mx-3">|</span>
+                <i class="fas fa-copyright me-2"></i>国防科技研究院 2025
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- 自定义 JS -->
+    <script>
+        // 自动调整文本区域高度
+        document.getElementById('question').addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // 初始化时调整高度
+        window.addEventListener('load', function() {
+            const textarea = document.getElementById('question');
+            textarea.style.height = 'auto';
+            textarea.style.height = (textarea.scrollHeight) + 'px';
+        });
+
+        // 表单提交时显示加载状态
+        document.getElementById('upload-form').addEventListener('submit', function() {
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> 分析中...';
+            submitBtn.disabled = true;
+            document.getElementById('loading').style.display = 'block';
+        });
+
+        // 显示加载动画
+        document.querySelector('form').addEventListener('submit', function() {
+            document.getElementById('loading').style.display = 'block';
+        });
+
+        // 军事风格控制台输出
+        console.log('%c军事伪装检测系统已启动', 'color: #6b7e4b; font-size: 16px; font-weight: bold;');
+        console.log('%c警告: 未经授权的访问将被记录', 'color: #ff6b6b; font-size: 12px;');
+    </script>
+</body>
+</html>

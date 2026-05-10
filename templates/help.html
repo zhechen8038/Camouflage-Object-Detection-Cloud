@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多风格伪装检测系统</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入 Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- 自然风格字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- 自定义 CSS -->
+    <style>
+        :root {
+            --nature-light: #f1f8e9;
+            --nature-medium: #dcedc8;
+            --nature-dark: #c5e1a5;
+            --nature-accent: #8bc34a;
+            --nature-text: #33691e;
+            --nature-text-light: #f1f8e9;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--nature-light);
+            color: var(--nature-text);
+            background-image: url('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .style-selector-container {
+            background-color: rgba(241, 248, 233, 0.85);
+            border: 1px solid var(--nature-accent);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px auto;
+            max-width: 900px;
+            box-shadow: 0 5px 20px rgba(67, 160, 71, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-selector-container:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(139, 195, 74, 0) 0%,
+                rgba(139, 195, 74, 0) 40%,
+                rgba(139, 195, 74, 0.15) 50%,
+                rgba(139, 195, 74, 0) 60%,
+                rgba(139, 195, 74, 0) 100%
+            );
+            background-size: 300% 300%;
+            animation: radarScan 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes radarScan {
+            0% {
+                background-position: 100% 100%;
+            }
+            100% {
+                background-position: 0% 0%;
+            }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Quicksand', sans-serif;
+            color: var(--nature-text);
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--nature-accent);
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .style-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .style-btn-link {
+            text-decoration: none;
+            display: inline-block;
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+        }
+        .style-btn {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+            height: 200px;
+            border: none;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(67, 160, 71, 0.2);
+            background-color: white;
+        }
+
+        .style-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(67, 160, 71, 0.3);
+        }
+
+        .style-btn:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(220, 237, 200, 0.3);
+        }
+
+        .style-btn i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .style-btn h3 {
+            margin: 0;
+            position: relative;
+            z-index: 1;
+            font-size: 1.5rem;
+            color: var(--nature-text);
+        }
+
+        .military-btn {
+            background: linear-gradient(135deg, var(--nature-light) 0%, var(--nature-medium) 100%);
+        }
+
+        .medical-btn {
+            background: linear-gradient(135deg, var(--nature-light) 0%, #b2dfdb 100%);
+        }
+
+        .agriculture-btn {
+            background: linear-gradient(135deg, var(--nature-light) 0%, #c8e6c9 100%);
+        }
+
+        .military-btn i {
+            color: var(--nature-accent);
+        }
+
+        .medical-btn i {
+            color: #26a69a;
+        }
+
+        .agriculture-btn i {
+            color: #7cb342;
+        }
+
+        footer {
+            background-color: rgba(220, 237, 200, 0.9);
+            color: var(--nature-text);
+            padding: 15px 0;
+            text-align: center;
+            margin-top: auto;
+            border-top: 1px solid var(--nature-accent);
+        }
+
+        .lead {
+            color: var(--nature-text);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="style-selector-container">
+            <h1><i class="fas fa-tree"></i> 多风格伪装检测系统</h1>
+            <p class="lead text-center">请选择您需要的界面风格</p>
+
+            <div class="style-buttons">
+                <!-- 军事风格按钮 -->
+                <a href="{{ url_for('index_old') }}" class="style-btn-link">
+                    <button class="style-btn military-btn">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>军事风格</h3>
+                    </button>
+                </a>
+
+                <!-- 医疗风格按钮 -->
+                <a href="{{ url_for('about_old') }}" class="style-btn-link">
+                    <button class="style-btn medical-btn">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>医疗风格</h3>
+                    </button>
+                </a>
+
+                <!-- 农业风格按钮 -->
+                <a href="{{ url_for('contact_old') }}" class="style-btn-link">
+                    <button class="style-btn agriculture-btn">
+                        <i class="fas fa-leaf"></i>
+                        <h3>农业风格</h3>
+                    </button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p class="mb-0">
+                <i class="fas fa-tree me-2"></i>多风格伪装检测系统 |
+                <i class="fas fa-copyright me-2"></i>2025 自然生态研究院
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 自定义JS -->
+    <script>
+        // 控制台输出
+        console.log('%c多风格伪装检测系统已启动', 'color: #8bc34a; font-size: 16px; font-weight: bold;');
+    </script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>森林主题登录界面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #d4e4d4, #a8d5ba, #7ab58f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 3;
+            background: rgba(74, 124, 89, 0.9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn:hover {
+            background: rgba(90, 156, 106, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .register-form {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 30px;
+        }
+
+        .register-form::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .register-form::-webkit-scrollbar-track {
+            background: rgba(200, 230, 201, 0.3);
+            border-radius: 4px;
+        }
+
+        .register-form::-webkit-scrollbar-thumb {
+            background: rgba(74, 124, 89, 0.5);
+            border-radius: 4px;
+        }
+
+        .register-form::-webkit-scrollbar-thumb:hover {
+            background: rgba(74, 124, 89, 0.7);
+        }
+
+        .forest-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .leaf {
+            position: absolute;
+            opacity: 0.3;
+            background-size: contain;
+            background-repeat: no-repeat;
+            z-index: 1;
+            animation: float 8s ease-in-out infinite, sway 5s ease-in-out infinite;
+        }
+
+        .leaf-1 {
+            width: 150px;
+            height: 150px;
+            top: 10%;
+            left: 5%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 C70,30 80,50 60,70 C40,90 20,80 10,60 C0,40 30,20 50,10 Z" fill="%234a7c59"/></svg>');
+        }
+
+        .leaf-2 {
+            width: 120px;
+            height: 120px;
+            bottom: 15%;
+            right: 8%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 C30,30 20,50 40,70 C60,90 80,80 90,60 C100,40 70,20 50,10 Z" fill="%234a7c59"/></svg>');
+            animation-delay: 2s;
+        }
+
+        .vine {
+            position: absolute;
+            width: 200px;
+            height: 300px;
+            opacity: 0.2;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 300"><path d="M50,0 Q60,50 50,100 Q40,150 50,200 Q60,250 50,300" stroke="%234a7c59" stroke-width="8" fill="none"/></svg>');
+            background-repeat: no-repeat;
+        }
+
+        .vine-1 { top: -50px; left: -30px; transform: rotate(20deg); }
+        .vine-2 { bottom: -50px; right: -30px; transform: rotate(-20deg); }
+
+        .firefly {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 150, 0.9) 10%, transparent 70%);
+            box-shadow: 0 0 10px 2px rgba(255, 255, 150, 0.6);
+            animation: firefly 6s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.6);
+            animation: particle 15s linear infinite;
+        }
+
+        .main-container {
+            width: 800px;
+            height: 500px;
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(74, 124, 89, 0.2);
+        }
+
+        .main-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 15px solid transparent;
+            border-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M0,20 Q15,10 20,0 Q25,10 40,20 Q35,30 40,50 Q35,70 40,80 Q25,90 20,100 Q15,90 0,80 Q5,70 0,50 Q5,30 0,20 Z" fill="%234a7c59" opacity="0.4"/></svg>') 30 round;
+            pointer-events: none;
+        }
+
+        .footprint {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10,0 Q12,5 10,10 Q8,15 10,20 Q12,15 10,10 Q8,5 10,0 Z" fill="%234a7c59" opacity="0.5"/></svg>');
+            background-repeat: no-repeat;
+        }
+
+        .footprint-1 { top: 10px; left: 10px; }
+        .footprint-2 { top: 10px; right: 10px; transform: scaleX(-1); }
+        .footprint-3 { bottom: 10px; left: 10px; transform: scaleY(-1); }
+        .footprint-4 { bottom: 10px; right: 10px; transform: scale(-1); }
+
+        .welcome-section {
+            flex: 1;
+            background-color: rgba(74, 124, 89, 0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(200, 230, 201, 0.7));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            box-shadow: 0 0 20px rgba(74, 124, 89, 0.3);
+            animation: pulse 10s ease-in-out infinite;
+        }
+
+        .logo-circle::after {
+            content: "";
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 0 15px 5px rgba(255, 255, 255, 0.6);
+            top: 45%;
+            left: 30%;
+            animation: eye-glow 3s ease-in-out infinite;
+        }
+
+        .logo-circle img {
+            width: 120px;
+            height: auto;
+            z-index: 2;
+        }
+
+        .light-spot {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 10px 5px rgba(255, 255, 255, 0.3);
+        }
+
+        .light-spot-1 { top: 30%; left: 20%; animation: light-flicker 4s ease-in-out infinite; }
+        .light-spot-2 { bottom: 25%; right: 15%; animation: light-flicker 5s ease-in-out infinite 1s; }
+
+        .welcome-section h1 {
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            color: #4a7c59;
+        }
+
+        .welcome-section p {
+            font-size: 16px;
+            color: #5c6c5e;
+            margin-bottom: 20px;
+        }
+
+        .form-section {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .form-container {
+            flex: 1;
+            position: relative;
+        }
+
+        .form {
+            width: 100%;
+            transition: all 0.2s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .form.login-form { opacity: 1; transform: translateX(0); }
+        .form.register-form { opacity: 0; transform: translateX(100%); }
+        .form.active { opacity: 1; transform: translateX(0); }
+        .form.inactive { opacity: 0; transform: translateX(-100%); }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #4a7c59;
+            font-size: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 42px;
+            color: #4a7c59;
+            opacity: 0.6;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-group input:focus {
+            border-color: #5a9c6a;
+            outline: none;
+            box-shadow: 0 0 8px rgba(90, 156, 106, 0.3);
+            background-color: #fff;
+        }
+
+        .login-btn {
+            width: 100%;
+            height: 40px;
+            padding: 12px;
+            background: linear-gradient(135deg, #5a9c6a, #4a7c59);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            line-height: 20px;
+            box-shadow: 0 4px 15px rgba(74, 124, 89, 0.3);
+        }
+
+        .login-btn:hover {
+            background: linear-gradient(135deg, #4a8c5a, #3a6a49);
+            box-shadow: 0 6px 20px rgba(74, 124, 89, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.6);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .toggle-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+            position: relative; /* 确保按钮区域不被覆盖 */
+            z-index: 3;
+        }
+
+        .toggle-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            color: #4a7c59;
+            font-size: 13px;
+            cursor: pointer;
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .toggle-btn.active {
+            background: #5a9c6a;
+            color: white;
+            box-shadow: 0 2px 10px rgba(90, 156, 106, 0.3);
+            font-weight: bold;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(90, 156, 106, 0.2);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .input-group.error input {
+            border-color: #e74c3c;
+        }
+
+        .input-group.error .error-message {
+            display: block;
+        }
+
+        .input-group.error input {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+        }
+
+        @keyframes firefly {
+            0% { transform: translate(0, 0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate(100px, -50px); opacity: 0; }
+        }
+
+        @keyframes particle {
+            0% { transform: translate(0, 0); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translate(-100px, 50px); opacity: 0; }
+        }
+
+        @keyframes eye-glow {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes light-flicker {
+            0%, 100% { opacity: 0.4; transform: scale(1); }
+            50% { opacity: 0.2; transform: scale(0.9); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                width: 90%;
+                height: auto;
+                flex-direction: column;
+            }
+            .welcome-section, .form-section {
+                padding: 20px;
+            }
+            .toggle-container {
+                margin-top: 20px;
+            }
+            .back-btn {
+                top: 10px;
+                left: 10px;
+                padding: 8px 15px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ url_for('home') }}" class="back-btn">返回主页</a>
+
+    <div class="forest-bg">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="vine vine-1"></div>
+        <div class="vine vine-2"></div>
+        <div class="firefly" style="top:20%; left:15%; animation-delay:0s;"></div>
+        <div class="firefly" style="top:70%; left:80%; animation-delay:2s;"></div>
+        <div class="firefly" style="top:40%; left:60%; animation-delay:4s;"></div>
+        <div class="particle" style="top:30%; left:70%; animation-delay:1s;"></div>
+        <div class="particle" style="top:60%; left:30%; animation-delay:3s;"></div>
+    </div>
+
+    <div class="main-container">
+        <div class="footprint footprint-1"></div>
+        <div class="footprint footprint-2"></div>
+        <div class="footprint footprint-3"></div>
+        <div class="footprint footprint-4"></div>
+
+        <div class="welcome-section">
+            <div class="logo-circle">
+                <img src="{{ url_for('static', filename='assets/images/logo1.png') }}" alt="变色龙Logo">
+                <div class="light-spot light-spot-1"></div>
+                <div class="light-spot light-spot-2"></div>
+            </div>
+            <h1>Welcome back!</h1>
+            <p>请登录您的账户</p>
+            <div class="toggle-container">
+                <button class="toggle-btn active" id="loginToggle">登录</button>
+                <button class="toggle-btn" id="registerToggle">注册</button>
+            </div>
+        </div>
+
+        <div class="form-section">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flashes">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">{{ message }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+            <div class="form-container">
+                <form class="form login-form active" id="loginForm" method="POST" action="{{ url_for('login') }}">
+                    <input type="hidden" name="login-submit" value="1">
+                    <h2>用户登录</h2>
+                    <div class="input-group">
+                        <label for="login-username">用户名</label>
+                        <i class="input-icon">👤</i>
+                        <input type="text" id="login-username" name="login-username" placeholder="请输入用户名" required>
+                        <div class="error-message" id="loginNameError">请输入用户名</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">密码</label>
+                        <i class="input-icon">🔒</i>
+                        <input type="password" id="login-password" name="login-password" placeholder="请输入密码" required>
+                        <div class="error-message" id="loginPasswordError">请输入密码</div>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        登录
+                        <div class="progress-bar"></div>
+                    </button>
+                </form>
+
+                <form class="form register-form" id="registerForm" method="POST" action="{{ url_for('register') }}">
+                    <input type="hidden" name="register-submit" value="1">
+                    <h2>用户注册</h2>
+                    <div class="input-group">
+                        <label for="register-username">用户名</label>
+                        <i class="input-icon">👤</i>
+                        <input type="text" id="register-username" name="register-username" placeholder="请输入用户名" required>
+                        <div class="error-message" id="registerNameError">请输入用户名</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="register-email">邮箱</label>
+                        <i class="input-icon">✉️</i>
+                        <input type="email" id="register-email" name="register-email" placeholder="请输入邮箱" required>
+                        <div class="error-message" id="registerEmailError">请输入有效的邮箱</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="register-password">密码</label>
+                        <i class="input-icon">🔒</i>
+                        <input type="password" id="register-password" name="register-password" placeholder="请输入密码" required>
+                        <div class="error-message" id="registerPasswordError">请输入密码</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="register-confirm-password">确认密码</label>
+                        <i class="input-icon">🔒</i>
+                        <input type="password" id="register-confirm-password" name="register-confirm-password" placeholder="请再次输入密码" required>
+                        <div class="error-message" id="registerConfirmPasswordError">请再次输入密码</div>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        注册
+                        <div class="progress-bar"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const loginToggle = document.getElementById('loginToggle');
+            const registerToggle = document.getElementById('registerToggle');
+
+            let isSwitching = false;
+            let isLoginActive = true;
+
+            // 清除所有错误提示
+            function clearAllErrors() {
+                document.querySelectorAll('.input-group').forEach(group => {
+                    group.classList.remove('error');
+                    const errorMessage = group.querySelector('.error-message');
+                    if (errorMessage) {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+            }
+
+            // 重置表单
+            function resetForm(form) {
+                form.reset();
+                clearAllErrors();
+            }
+
+            function toggleForm(showLogin) {
+                if (showLogin === isLoginActive) return;
+
+                isSwitching = true;
+                isLoginActive = showLogin;
+
+                // 清除错误提示和表单内容
+                resetForm(loginForm);
+                resetForm(registerForm);
+
+                loginToggle.classList.toggle('active', showLogin);
+                registerToggle.classList.toggle('active', !showLogin);
+
+                loginForm.classList.remove('active', 'inactive');
+                registerForm.classList.remove('active', 'inactive');
+
+                if (showLogin) {
+                    loginForm.classList.add('active');
+                    registerForm.classList.add('inactive');
+                } else {
+                    loginForm.classList.add('inactive');
+                    registerForm.classList.add('active');
+                }
+
+                const activeForm = showLogin ? loginForm : registerForm;
+                activeForm.addEventListener('transitionend', function handler() {
+                    isSwitching = false;
+                    activeForm.removeEventListener('transitionend', handler);
+                }, { once: true });
+
+                setTimeout(() => {
+                    if (isSwitching) {
+                        isSwitching = false;
+                    }
+                }, 300);
+            }
+
+            function debounce(func, wait) {
+                let timeout;
+                return function (...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), wait);
+                };
+            }
+
+            loginToggle.addEventListener('click', debounce(function(e) {
+                e.preventDefault();
+                toggleForm(true);
+            }, 50));
+
+            registerToggle.addEventListener('click', debounce(function(e) {
+                e.preventDefault();
+                toggleForm(false);
+            }, 50));
+
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function showError(inputGroup, message) {
+                const errorMessage = inputGroup.querySelector('.error-message');
+                errorMessage.textContent = message;
+                inputGroup.classList.add('error');
+            }
+
+            function clearError(inputGroup) {
+                inputGroup.classList.remove('error');
+            }
+
+
+
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                let hasError = false;
+
+                const nameInput = document.getElementById('register-username');
+                const emailInput = document.getElementById('register-email');
+                const passwordInput = document.getElementById('register-password');
+                const confirmPasswordInput = document.getElementById('register-confirm-password');
+                const nameGroup = nameInput.parentElement;
+                const emailGroup = emailInput.parentElement;
+                const passwordGroup = passwordInput.parentElement;
+                const confirmPasswordGroup = confirmPasswordInput.parentElement;
+
+                clearError(nameGroup);
+                clearError(emailGroup);
+                clearError(passwordGroup);
+                clearError(confirmPasswordGroup);
+
+                const name = nameInput.value.trim();
+                if (!name) {
+                    showError(nameGroup, "请输入用户名");
+                    hasError = true;
+                }
+
+                const email = emailInput.value.trim();
+                if (!email) {
+                    showError(emailGroup, "请输入邮箱");
+                    hasError = true;
+                } else if (!isValidEmail(email)) {
+                    showError(emailGroup, "请输入有效的邮箱");
+                    hasError = true;
+                }
+
+                const password = passwordInput.value.trim();
+                if (!password) {
+                    showError(passwordGroup, "请输入密码");
+                    hasError = true;
+                }
+
+                const confirmPassword = confirmPasswordInput.value.trim();
+                if (!confirmPassword) {
+                    showError(confirmPasswordGroup, "请再次输入密码");
+                    hasError = true;
+                } else if (password !== confirmPassword) {
+                    showError(confirmPasswordGroup, "两次输入的密码不一致");
+                    hasError = true;
+                }
+
+                if (hasError) return;
+
+                // 如果验证通过，提交表单
+                this.submit();
+            });
+
+            document.querySelectorAll('.input-group input').forEach(input => {
+                input.addEventListener('input', function() {
+                    const inputGroup = this.parentElement;
+                    clearError(inputGroup);
+                });
+            });
+
+            function createFireflies() {
+                for (let i = 0; i < 8; i++) {
+                    const firefly = document.createElement('div');
+                    firefly.className = 'firefly';
+                    firefly.style.left = `${Math.random() * 100}vw`;
+                    firefly.style.top = `${Math.random() * 100}vh`;
+                    firefly.style.animationDelay = `${Math.random() * 6}s`;
+                    firefly.style.animationDuration = `${5 + Math.random() * 3}s`;
+                    document.querySelector('.forest-bg').appendChild(firefly);
+                }
+            }
+
+            createFireflies();
+        });
+    </script>
+</body>
+</html>

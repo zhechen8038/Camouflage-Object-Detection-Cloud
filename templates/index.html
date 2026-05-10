@@ -1,0 +1,745 @@
+<!DOCTYPE HTML>
+<html lang="en-US">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>伪装图像检测 - 高级 AI 解决方案</title>
+        <meta name="description" content="Discover advanced AI solutions for detecting camouflage images. Our technology ensures accurate and efficient detection for various applications.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Favicon Icon -->
+        <link rel="icon" type="image/png" href="{{ url_for('static', filename='assets/images/logo3.png') }}">
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='assets/css/bootstrap.min.css') }}"/>
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='venobox/venobox.css') }}"/>
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='assets/css/plugin_theme_css.css') }}"/>
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='assets/css/style.css') }}"/>
+        <link rel="stylesheet" type="text/css" href="style.css"/>
+        <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='assets/css/responsive.css') }}"/>
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <!-- modernizr js -->
+        <script src="{{ url_for('static', filename='assets/js/vendor/modernizr-2.8.3.min.js') }}"></script>
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<!--        &lt;!&ndash; 在 head 引入 Plyr CSS &ndash;&gt;-->
+<!--        <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />-->
+    </head>
+<body>
+<div class="em40_header_area_main">
+    <!-- HEADER TOP AREA -->
+    <div class="sunlight-header-top">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- TOP LEFT -->
+                <div class="col-xs-12 col-lg-8 col-md-12 col-sm-12">
+                    <div class="tx_top_together">
+                        <div class="top-address text_m_center">
+                            <p>
+                                <span><i class="icofont-google-map"></i>China</span>
+                                <a href="#"><i class="fas fa-phone-alt"></i>+6-666-666-6666</a>
+                                <a href="#"><i class="fas fa-envelope"></i>Email: info@team_sanxiao.com</a>
+                            </p>
+                        </div>
+                        <div class="top-right-menu">
+                            <ul class="social-icons">
+                                <li><a href="#"><i class="fa fa-facebook-f"></i></a></li>
+                                <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- TOP RIGHT -->
+                <div class="col-xs-12 col-lg-4 col-md-12 col-sm-12">
+                    <div class="top-right-menu">
+                        <ul class="social-icons text-right text_m_center">
+                            <li><a href="#">News & Media</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">FAQs</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tx_top2_relative">
+        <div class="">
+            <div class="tx_relative_m">
+                <div class="">
+                    <div class="mainmenu_width_tx">
+                        <!-- Header Default Menu = 1 -->
+                        <div class="sunlight-main-menu one_page hidden-xs hidden-sm witr_search_wh witr_h_h20">
+                            <div class="sunlight_nav_area scroll_fixed postfix">
+                                <div class="container-fluid">
+                                    <div class="row logo-left">
+                                        <div class="col-md-3 col-sm-3 col-xs-4">
+                                            <div class="logo">
+                                                <a class="main_sticky_main_l" href="index.html" title="Camouflage Detection">
+                                                    <img src="{{ url_for('static', filename='assets/images/logo1.png') }}" alt="Camouflage Detection">
+                                                </a>
+                                                <a class="main_sticky_l" href="index.html" title="Camouflage Detection">
+                                                    <img src="{{ url_for('static', filename='assets/images/logo1.png') }}" alt="Camouflage Detection">
+                                                </a>
+                                            </div>
+                                        </div>
+                                        <!-- MAIN MENU -->
+                                        <div class="col-md-9 col-sm-9 col-xs-8">
+                                            <div class="tx_mmenu_together">
+                                                <nav class="sunlight_menu nologo_menu13">
+                                                    <ul class="sub-menu">
+                                                        <li class="menu-item-has-children">
+                                                            <a href="#">主页</a>
+<!--                                                            <ul class="sub-menu">-->
+<!--                                                                <li><a href="index.html">Home Page</a></li>-->
+<!--                                                                <li><a href="index-2.html">Landing Page</a></li>-->
+<!--                                                                <li><a href="index-3.html">Home Banner Page</a></li>-->
+<!--                                                            </ul>-->
+                                                        </li>
+                                                        <li><a href="{{ url_for('about') }}">关于</a></li>
+<!--                                                        <li class="menu-item-has-children">-->
+<!--                                                            <a href="#">解决方案</a>-->
+<!--                                                            <ul class="sub-menu">-->
+<!--                                                                <li><a href="solutions.html">AI Detection</a></li>-->
+<!--                                                                <li><a href="applications.html">Applications</a></li>-->
+<!--                                                                <li><a href="case-studies.html">Case Studies</a></li>-->
+<!--                                                            </ul>-->
+<!--                                                        </li>-->
+                                                        <li><a href="{{ url_for('contact') }}">联系</a></li>
+                                                    </ul>
+                                                </nav>
+                                                <div class="button-group-container">
+                                                    <!-- 按钮组 -->
+                                                    <div class="unified-button-group">
+                                                        <!-- 伪装识别按钮 -->
+                                                        <button class="unified-btn try-btn" id="tryButton">
+                                                            <i class="fa fa-play-circle"></i> 伪装识别
+                                                        </button>
+
+                                                        <!-- 登录按钮 -->
+                                                        <a href="{{ url_for('login') }}" class="unified-btn login-btn">
+                                                            <i class="fas fa-sign-in-alt"></i> 登录
+                                                        </a>
+
+                                                        <!-- 注册按钮 -->
+                                                        <a href="{{ url_for('register') }}" class="unified-btn register-btn">
+                                                            <i class="fas fa-user-plus"></i> 注册
+                                                        </a>
+                                                    </div>
+
+                                                    <!-- 模态框（保持不变） -->
+                                                    <div class="try-modal" id="tryModal">
+                                                        <div class="modal-content">
+                                                            <span class="close-modal">&times;</span>
+                                                            <h3>欢迎!</h3>
+                                                            <p>在进行伪装图检测之前，请登录或注册。</p>
+                                                            <div class="modal-buttons">
+                                                                <a href="{{ url_for('login') }}" class="modal-btn login-btn">
+                                                                    <i class="fas fa-sign-in-alt"></i> 登录
+                                                                </a>
+                                                                <a href="{{ url_for('register') }}" class="modal-btn register-btn">
+                                                                    <i class="fas fa-user-plus"></i> 注册
+                                                                </a>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <style>
+                                                    /* 按钮组容器 */
+                                                    .button-group-container {
+                                                        display: flex;
+                                                        justify-content: center;
+                                                        margin: 15px 0;
+                                                    }
+
+                                                    /* 统一按钮组样式 */
+                                                    .unified-button-group {
+                                                        display: flex;
+                                                        gap: 12px;
+                                                        align-items: center;
+                                                        background: rgba(255, 255, 255, 0.1);
+                                                        padding: 8px;
+                                                        border-radius: 40px;
+                                                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                                                    }
+
+                                                    /* 基础按钮样式 */
+                                                    .unified-btn {
+                                                        display: inline-flex;
+                                                        align-items: center;
+                                                        justify-content: center;
+                                                        padding: 10px 20px;
+                                                        border-radius: 30px;
+                                                        font-weight: 600;
+                                                        text-decoration: none;
+                                                        transition: all 0.3s ease;
+                                                        font-size: 14px;
+                                                        min-width: 100px;
+                                                        border: none;
+                                                        cursor: pointer;
+                                                        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                                                    }
+
+                                                    /* 伪装识别按钮 */
+                                                    .try-btn {
+                                                        background: linear-gradient(135deg, #6e48aa, #9d50bb);
+                                                        color: white;
+                                                    }
+
+                                                    /* 登录按钮 */
+                                                    .login-btn {
+                                                        background: linear-gradient(135deg, #4a6bff, #2541b2);
+                                                        color: white;
+                                                    }
+
+                                                    /* 注册按钮 */
+                                                    .register-btn {
+                                                        background: white;
+                                                        color: #4a6bff;
+                                                        border: 2px solid #4a6bff;
+                                                    }
+
+                                                    /* 图标样式 */
+                                                    .unified-btn i {
+                                                        margin-right: 8px;
+                                                        font-size: 14px;
+                                                    }
+
+                                                    /* 悬停效果 */
+                                                    .unified-btn:hover {
+                                                        transform: translateY(-2px);
+                                                        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                                                    }
+
+                                                    .try-btn:hover {
+                                                        background: linear-gradient(135deg, #5d3a99, #8c40ab);
+                                                    }
+
+                                                    .login-btn:hover {
+                                                        background: linear-gradient(135deg, #3a5bef, #1530a2);
+                                                    }
+
+                                                    .register-btn:hover {
+                                                        background: #f8f9ff;
+                                                        color: #3a5bef;
+                                                        border-color: #3a5bef;
+                                                    }
+
+                                                    /* 响应式设计 */
+                                                    @media (max-width: 768px) {
+                                                        .unified-button-group {
+                                                            flex-direction: column;
+                                                            gap: 8px;
+                                                            border-radius: 20px;
+                                                            padding: 12px;
+                                                        }
+
+                                                        .unified-btn {
+                                                            width: 100%;
+                                                            padding: 10px;
+                                                            min-width: auto;
+                                                        }
+                                                    }
+
+                                                    /* 模态框样式（保持不变） */
+                                                    .try-modal {
+                                                        display: none;
+                                                        position: fixed;
+                                                        z-index: 1000;
+                                                        left: 0;
+                                                        top: 0;
+                                                        width: 100%;
+                                                        height: 100%;
+                                                        background-color: rgba(0,0,0,0.5);
+                                                    }
+
+                                                    .modal-content {
+                                                        background-color: #fefefe;
+                                                        margin: 15% auto;
+                                                        padding: 30px;
+                                                        border-radius: 10px;
+                                                        width: 90%;
+                                                        max-width: 400px;
+                                                        text-align: center;
+                                                        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                                                    }
+
+                                                    .close-modal {
+                                                        color: #aaa;
+                                                        float: right;
+                                                        font-size: 24px;
+                                                        font-weight: bold;
+                                                        cursor: pointer;
+                                                    }
+
+                                                    .close-modal:hover {
+                                                        color: #333;
+                                                    }
+
+                                                    .modal-content h3 {
+                                                        color: #6e48aa;
+                                                        margin-bottom: 15px;
+                                                    }
+
+                                                    .modal-content p {
+                                                        margin-bottom: 25px;
+                                                        color: #555;
+                                                    }
+
+                                                    .modal-buttons {
+                                                        display: flex;
+                                                        justify-content: center;
+                                                        gap: 15px;
+                                                    }
+
+                                                    .modal-btn {
+                                                        padding: 10px 20px;
+                                                        border-radius: 30px;
+                                                        font-weight: 600;
+                                                        text-decoration: none;
+                                                        transition: all 0.3s ease;
+                                                    }
+
+                                                    .login-btn {
+                                                        background: linear-gradient(135deg, #4a6bff, #2541b2);
+                                                        color: white;
+                                                    }
+
+                                                    .register-btn {
+                                                        background: white;
+                                                        color: #4a6bff;
+                                                        border: 2px solid #4a6bff;
+                                                    }
+
+                                                    @media (max-width: 768px) {
+                                                        .modal-content {
+                                                            margin: 30% auto;
+                                                            padding: 20px;
+                                                        }
+
+                                                        .modal-buttons {
+                                                            flex-direction: column;
+                                                            gap: 10px;
+                                                        }
+                                                    }
+                                                </style>
+
+                                                <script>
+                                                    // 模态框交互逻辑
+                                                    const tryButton = document.getElementById('tryButton');
+                                                    const tryModal = document.getElementById('tryModal');
+                                                    const closeModal = document.querySelector('.close-modal');
+
+                                                    tryButton.addEventListener('click', function() {
+                                                        tryModal.style.display = 'block';
+                                                    });
+
+                                                    closeModal.addEventListener('click', function() {
+                                                        tryModal.style.display = 'none';
+                                                    });
+
+                                                    window.addEventListener('click', function(event) {
+                                                        if (event.target == tryModal) {
+                                                            tryModal.style.display = 'none';
+                                                        }
+                                                    });
+
+                                                    // $(document).ready(function(){
+                                                    //     $('.venobox').venobox();
+                                                    // });
+                                                </script>
+
+<!--                                                <div class="donate-btn-header">-->
+<!--                                                    <a class="dtbtn" href="#">-->
+<!--                                                        Request A Demo-->
+<!--                                                    </a>-->
+<!--                                                </div>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slick SLIDER  AREA -->
+<div class="witr_slick_slider_area slider1">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12 padding_lr0">
+                <div class="witr_slick_active">
+                    <div class="witr_ds_content_area" style="background-image: url(../static/assets/images/chameleon2.jpg);">
+                        <!-- single slider item -->
+                        <div class="witr_ds_slider_content witr_slick_content">
+                            <div class="witr_ds_content witr_slick_height text-left">
+                                <div class="witr_ds_content_inner witr_containers">
+                                    <h2>栖形辨伪-高级伪装图像检测</h2>
+                                    <p>我们的 AI 驱动解决方案可确保准确检测各种应用的伪装图像，包括军事安全、野生动物监测、智慧诊断等。</p>
+                                    <!-- btn gradient style -->
+                                    <div class="slider_btn">
+                                        <div class="witr_btn_style">
+                                            <div class="witr_btn_sinner">
+                                                <a class="witr_btn" href="#">Learn More</a>
+<!--                                                <a class="witr_video_btn video-popup video-vemo-icon venobox vbox-item"-->
+<!--                                                   data-type="video"-->
+<!--                                                   data-autoplay="true"-->
+<!--                                                   data-muted="true"-->
+<!--                                                   data-plyr='{"controls": ["play", "progress", "current-time", "mute", "volume", "fullscreen"]}'-->
+<!--                                                   href="{{ url_for('static', filename='assets/videos/demo.mp4') }}"-->
+<!--                                                   tabindex="0">-->
+<!--                                                   <i class="fas fa-play"></i> Watch Demo-->
+<!--                                                </a>-->
+<!--                                                <a class="witr_video_btn video-popup video-vemo-icon venobox vbox-item" data-type="video" data-autoplay="true" data-muted="true" data-sources="-->
+<!--     {{ url_for('static', filename='assets/videos/demo.mp4') }}-->
+<!--   " href="{{ url_for('static', filename='assets/videos/demo.mp4') }}" tabindex="0"><i class="fas fa-play"></i>-->
+<!--                                                Watch Demo</a>-->
+
+                                                <!-- 美化后的视频弹窗组件 -->
+                                                <style>
+                                                  /* 基础样式 */
+                                                  .video-popup-btn {
+                                                    display: inline-flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    padding: 12px 24px;
+                                                    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+                                                    color: white;
+                                                    border: none;
+                                                    border-radius: 50px;
+                                                    font-size: 16px;
+                                                    font-weight: 600;
+                                                    cursor: pointer;
+                                                    transition: all 0.3s ease;
+                                                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+                                                  }
+
+                                                  .video-popup-btn:hover {
+                                                    transform: translateY(-2px);
+                                                    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+                                                    background: linear-gradient(135deg, #43A047, #1B5E20);
+                                                  }
+
+                                                  .video-popup-btn i {
+                                                    margin-right: 8px;
+                                                    font-size: 18px;
+                                                  }
+
+                                                  /* 弹窗样式 */
+                                                  .video-modal {
+                                                    display: none;
+                                                    position: fixed;
+                                                    top: 0;
+                                                    left: 0;
+                                                    width: 100%;
+                                                    height: 100%;
+                                                    background: rgba(0, 0, 0, 0.8);
+                                                    z-index: 1000;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                    opacity: 0;
+                                                    transition: opacity 0.3s ease;
+                                                  }
+
+                                                  .video-modal.active {
+                                                    opacity: 1;
+                                                  }
+
+                                                  .video-container {
+                                                    position: relative;
+                                                    width: 80%;
+                                                    max-width: 900px;
+                                                    background: #fff;
+                                                    border-radius: 10px;
+                                                    overflow: hidden;
+                                                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                                                    transform: scale(0.9);
+                                                    transition: transform 0.3s ease;
+                                                  }
+
+                                                  .video-modal.active .video-container {
+                                                    transform: scale(1);
+                                                  }
+
+                                                  .video-container video {
+                                                    width: 100%;
+                                                    display: block;
+                                                  }
+
+                                                  .close-btn {
+                                                    position: absolute;
+                                                    top: 15px;
+                                                    right: 15px;
+                                                    width: 40px;
+                                                    height: 40px;
+                                                    background: rgba(0, 0, 0, 0.5);
+                                                    color: white;
+                                                    border: none;
+                                                    border-radius: 50%;
+                                                    font-size: 20px;
+                                                    cursor: pointer;
+                                                    transition: all 0.3s ease;
+                                                    display: flex;
+                                                    align-items: center;
+                                                    justify-content: center;
+                                                  }
+
+                                                  .close-btn:hover {
+                                                    background: rgba(0, 0, 0, 0.8);
+                                                    transform: rotate(90deg);
+                                                  }
+
+                                                  /* 响应式调整 */
+                                                  @media (max-width: 768px) {
+                                                    .video-container {
+                                                      width: 95%;
+                                                    }
+
+                                                    .video-popup-btn {
+                                                      padding: 10px 20px;
+                                                      font-size: 14px;
+                                                    }
+                                                  }
+                                                </style>
+
+                                                <!-- 播放按钮 -->
+                                                <button class="video-popup-btn" onclick="openVideoModal()">
+                                                  <i class="fas fa-play"></i> Watch Demo
+                                                </button>
+
+                                                <!-- 视频弹窗 -->
+                                                <div id="videoModal" class="video-modal">
+                                                  <div class="video-container">
+                                                    <video controls>
+                                                      <source src="{{ url_for('static', filename='assets/videos/demo.mp4') }}" type="video/mp4">
+                                                      Your browser does not support the video tag.
+                                                    </video>
+                                                    <button class="close-btn" onclick="closeVideoModal()">&times;</button>
+                                                  </div>
+                                                </div>
+
+                                                <script>
+                                                  function openVideoModal() {
+                                                    const modal = document.getElementById('videoModal');
+                                                    modal.style.display = 'flex';
+                                                    setTimeout(() => {
+                                                      modal.classList.add('active');
+                                                      // 自动播放（需用户已与页面交互）
+                                                      const video = modal.querySelector('video');
+                                                      video.muted = true;
+                                                      video.play().catch(e => console.log('Autoplay prevented:', e));
+                                                    }, 10);
+                                                  }
+
+                                                  function closeVideoModal() {
+                                                    const modal = document.getElementById('videoModal');
+                                                    modal.classList.remove('active');
+                                                    const video = modal.querySelector('video');
+                                                    video.pause();
+                                                    video.currentTime = 0;
+                                                    setTimeout(() => {
+                                                      modal.style.display = 'none';
+                                                    }, 300);
+                                                  }
+
+                                                  // 点击弹窗外部关闭
+                                                  document.getElementById('videoModal').addEventListener('click', function(e) {
+                                                    if (e.target === this) {
+                                                      closeVideoModal();
+                                                    }
+                                                  });
+
+                                                  // ESC键关闭
+                                                  document.addEventListener('keydown', function(e) {
+                                                    if (e.key === 'Escape') {
+                                                      closeVideoModal();
+                                                    }
+                                                  });
+                                                </script>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="witr_ds_content_area" style="background-image: url(../static/assets/images/medicene.png);">
+                        <!-- single slider item -->
+                        <div class="witr_ds_slider_content witr_slick_content">
+                            <div class="witr_ds_content witr_slick_height text-left">
+                                <div class="witr_ds_content_inner witr_containers">
+                                    <h2>医疗智慧诊断</h2>
+                                    <p>我们的技术有助于辅助医生对病灶的筛查和诊断</p>
+                                    <!-- btn gradient style -->
+                                    <div class="slider_btn">
+                                        <div class="witr_btn_style">
+                                            <div class="witr_btn_sinner">
+                                                <a class="witr_btn" href="#">Explore Solutions</a>
+<!--                                                <a class="witr_video_btn video-popup video-vemo-icon venobox vbox-item" data-type="video" data-autoplay="true" href="{{ url_for('static', filename='assets/videos/demo.mp4') }}" tabindex="0"><i class="fas fa-play"></i>-->
+<!--                                                Watch Demo</a>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 - New -->
+                    <div class="witr_ds_content_area" style="background-image: url(../static/assets/images/aremy.jpg);">
+                        <div class="witr_ds_slider_content witr_slick_content">
+                            <div class="witr_ds_content witr_slick_height text-left">
+                                <div class="witr_ds_content_inner witr_containers">
+                                    <h2>军用级检测</h2>
+                                    <p>用于在复杂环境中识别军事伪装图案的高级算法。</p>
+                                    <div class="slider_btn">
+                                        <div class="witr_btn_style">
+                                            <div class="witr_btn_sinner">
+                                                <a class="witr_btn" href="#">Defense Solutions</a>
+<!--                                                <a class="witr_video_btn video-popup video-vemo-icon venobox vbox-item" data-type="video" data-autoplay="true" href="{{ url_for('static', filename='assets/videos/demo.mp4') }}" tabindex="0"><i class="fas fa-play"></i> Case Studies</a>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 4 - New -->
+                    <div class="witr_ds_content_area" style="background-image: url(../static/assets/images/chameleon1.jpg);">
+                        <div class="witr_ds_slider_content witr_slick_content">
+                            <div class="witr_ds_content witr_slick_height text-left">
+                                <div class="witr_ds_content_inner witr_containers">
+                                    <h2>野生动物研究</h2>
+                                    <p>帮助生物学家跟踪和研究自然栖息地中的伪装物种。</p>
+                                    <div class="slider_btn">
+                                        <div class="witr_btn_style">
+                                            <div class="witr_btn_sinner">
+                                                <a class="witr_btn" href="#">Research Tools</a>
+<!--                                                <a class="witr_video_btn video-popup video-vemo-icon venobox vbox-item" data-type="video" data-autoplay="true" href="{{ url_for('static', filename='assets/videos/demo.mp4') }}" tabindex="0"><i class="fas fa-play"></i> See in Action</a>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 5 - New -->
+                    <div class="witr_ds_content_area" style="background-image: url(../static/assets/images/grop.jpg);">
+                        <div class="witr_ds_slider_content witr_slick_content">
+                            <div class="witr_ds_content witr_slick_height text-left">
+                                <div class="witr_ds_content_inner witr_containers">
+                                    <h2>助农生产</h2>
+                                    <p>帮助农民找出虫害，推动农业生产。</p>
+                                    <div class="slider_btn">
+                                        <div class="witr_btn_style">
+                                            <div class="witr_btn_sinner">
+                                                <a class="witr_btn" href="#">Research Tools</a>
+<!--                                                <a class="witr_video_btn video-popup video-vemo-icon venobox vbox-item" data-type="video" data-autoplay="true" href="{{ url_for('static', filename='assets/videos/demo.mp4') }}" tabindex="0"><i class="fas fa-play"></i> See in Action</a>-->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Section -->
+<div class="sunlight_about_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="about_inner_area">
+                    <div class="witr_section_title title_bg">
+                        <div class="witr_section_title_inner text-left">
+                            <h2>关于伪装检测</h2>
+                            <h3>用 AI 彻底改变图像分析</h3>
+                            <p>我们先进的 AI 算法旨在检测和分析图像中的伪装图案，为各行各业提供准确可靠的结果。</p>
+                        </div>
+                    </div>
+                    <div class="list_item_text">
+                        <ul class="icon_list_items">
+                            <li>
+                                <span><i class="fas fa-angle-double-right"></i></span>
+                                <span>高精度检测</span>
+                            </li>
+                            <li>
+                                <span><i class="fas fa-angle-double-right"></i></span>
+                                <span>实时分析</span>
+                            </li>
+                        </ul>
+                        <ul class="icon_list_items list_items2">
+                            <li>
+                                <span><i class="fas fa-angle-double-right"></i></span>
+                                <span>可定制的解决方案</span>
+                            </li>
+                            <li>
+                                <span><i class="fas fa-angle-double-right"></i></span>
+                                <span>可针对任何应用进行扩展</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-7 col-md-6 col-sm-12">
+                            <div class="witr_counter_single counter_5 all_counter_color">
+                                <div class="witr_counter_number_inn">
+                                    <div class="wirt_new_iner">
+                                        <h3 class="counter">99</h3>
+                                        <span>%</span>
+                                    </div>
+                                    <h4>检测精度</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 col-md-4 col-sm-12"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="single_image_area">
+                    <div class="single_image">
+                        <img src="{{ url_for('static', filename='assets/images/animal4.jpg') }}" alt="About Camouflage Detection">
+                        <div class="witr_tx_ovei_title"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include All JS -->
+<script src="{{ url_for('static', filename='assets/js/vendor/jquery-3.5.1.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/isotope.pkgd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/owl.carousel.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.nivo.slider.pack.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/slick.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/imagesloaded.pkgd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='venobox/venobox.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.appear.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.knob.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/BeerSlider.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/theme-pluginjs.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.meanmenu.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/ajax-mail.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/theme.js') }}"></script>
+<!--&lt;!&ndash; 在 body 底部引入 Plyr JS &ndash;&gt;-->
+<!--<script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>-->
+<!--<script>-->
+<!--    document.addEventListener('DOMContentLoaded', () => {-->
+<!--        const players = Plyr.setup('.venobox[data-type="video"]', {-->
+<!--            controls: ['play-large', 'play', 'progress', 'current-time', 'mute', 'volume', 'fullscreen'],-->
+<!--            autoplay: true,-->
+<!--            muted: true,-->
+<!--        });-->
+<!--    });-->
+<!--</script>-->
+</body>
+</html>
