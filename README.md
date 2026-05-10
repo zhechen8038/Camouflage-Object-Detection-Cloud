@@ -1,5 +1,9 @@
 # 栖形辨伪智能检测云平台
 
+
+<img width="1461" height="816" alt="image" src="https://github.com/user-attachments/assets/ccfcc912-eb09-4b05-a89c-61779cf20fa2" />
+
+
 ## 项目简介
 
 **栖形辨伪智能检测云平台** 是一个面向伪装目标检测任务的智能视觉检测平台。本项目基于深度学习与计算机视觉技术，围绕 **Camouflaged Object Detection，COD，伪装目标检测** 方向展开，旨在从复杂背景图像中精准识别与定位隐蔽目标。
